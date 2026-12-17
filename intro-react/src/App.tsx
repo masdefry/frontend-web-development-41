@@ -19,6 +19,8 @@ function HomePage() {
       <div className='flex justify-end items-center'>
         <h1 className='text-[240px] text-[#AA87AF]'>Hello World</h1>
       </div>
+
+      <button className="btn bg-yellow-300 hover:bg-yellow-500">Error</button>
     </>
   );
 }
