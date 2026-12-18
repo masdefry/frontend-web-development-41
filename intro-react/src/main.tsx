@@ -7,6 +7,7 @@ import LoginPage from './pages/login/index.tsx';
 import TodosPage from './pages/todos/index.tsx';
 import StatePage from './pages/state/index.tsx';
 import RefPage from './pages/ref/index.tsx';
+import SideEffectPage from './pages/side-effect/index.tsx';
 
 const router = createBrowserRouter([
   {
@@ -32,6 +33,10 @@ const router = createBrowserRouter([
   {
     path: '/ref', 
     element: <RefPage />
+  }, 
+  {
+    path: '/side-effect', 
+    element: <SideEffectPage />
   }
 ])
 

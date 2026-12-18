@@ -105,7 +105,7 @@ export default function TodosPage() {
                   />
                   <div>
                     <p className='font-bold'>{todo?.todo}</p>
-                    <p className='flex items-center text-xs text-gray-500'>{todo?.location} <LuDot />Date Here</p>
+                    <p className='flex items-center text-xs text-gray-500'>{todo?.location} <LuDot />{todo?.date}</p>
                   </div>
                 </div>
               );
