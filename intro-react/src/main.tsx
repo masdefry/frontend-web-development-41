@@ -5,6 +5,8 @@ import RegisterPage from './pages/register/index.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import LoginPage from './pages/login/index.tsx';
 import TodosPage from './pages/todos/index.tsx';
+import StatePage from './pages/state/index.tsx';
+import RefPage from './pages/ref/index.tsx';
 
 const router = createBrowserRouter([
   {
@@ -22,6 +24,14 @@ const router = createBrowserRouter([
   {
     path: '/todos', 
     element: <TodosPage />
+  }, 
+  {
+    path: '/state', 
+    element: <StatePage />
+  }, 
+  {
+    path: '/ref', 
+    element: <RefPage />
   }
 ])
 
