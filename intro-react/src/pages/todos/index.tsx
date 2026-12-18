@@ -1,14 +1,22 @@
 import { useRef, useState } from 'react';
 import { PiMoonBold } from 'react-icons/pi';
 
+interface Todos {
+  todo: string; 
+  location: string; 
+}
+
 export default function TodosPage() {
   const inputTodo = useRef<HTMLInputElement>(null);
-  const [todos, setTodos] = useState<string[]>([]);
+  const inputLocation = useRef<HTMLInputElement>(null); 
+  const [todos, setTodos] = useState<Todos[]>([]);
 
   const handleAddTodo = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const todo = inputTodo?.current?.value ?? '';
-    setTodos((prev) => [...prev, todo]);
+    const location = inputLocation?.current?.value?? ''; 
+
+    setTodos((prev) => [...prev, {todo, location}])
   };
 
   return (
@@ -31,20 +39,30 @@ export default function TodosPage() {
           <div className='card w-81.75 bg-base-100 card-xs shadow-sm mt-10'>
             <form
               onSubmit={handleAddTodo}
-              className='py-3.5 px-5 flex items-center gap-3'
+              className='py-3.5 px-5 flex flex-col items-center gap-5'
             >
-              <input
+              {/* <input
                 type='radio'
                 name='radio-3'
                 className='radio radio-neutral'
-              />
+              /> */}
               <input
                 ref={inputTodo}
                 type='text'
-                className='input border-none focus:ring-0 focus:outline-none'
-                placeholder='Which browser do you use'
+                className='border-0 border-b-2 border-gray-300 focus:border-gray-300 focus:outline-none w-full'
+                placeholder='Type todo'
                 list='browsers'
               />
+              <input
+                ref={inputLocation}
+                type='text'
+                className='border-0 border-b-2 border-gray-300 focus:border-gray-300 focus:outline-none w-full'
+                placeholder='Type location'
+                list='browsers'
+              />
+              <button className='btn bg-purple-900 text-white w-full'>
+                Add Todo
+              </button>
             </form>
           </div>
 
@@ -52,13 +70,19 @@ export default function TodosPage() {
           <div className='card w-81.75 bg-base-100 card-xs shadow-sm mt-10'>
             {todos?.map((todo, index) => {
               return (
-                <div key={index} className='p-6 flex items-center gap-6 border-b-2 border-gray-100'>
+                <div
+                  key={index}
+                  className='p-6 flex items-center gap-6 border-b-2 border-gray-100'
+                >
                   <input
                     type='radio'
                     name='radio-3'
                     className='radio radio-neutral'
                   />
-                  <p>{todo}</p>
+                  <div>
+                    <p className='font-bold'>{todo?.todo}</p>
+                    <p>{todo?.location}</p>
+                  </div>
                 </div>
               );
             })}
