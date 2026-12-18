@@ -1,8 +1,19 @@
+import { useRef, useState } from 'react';
 import { PiMoonBold } from 'react-icons/pi';
 
 export default function TodosPage() {
+  const inputTodo = useRef<HTMLInputElement>(null);
+  const [todos, setTodos] = useState<string[]>([]);
+
+  const handleAddTodo = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const todo = inputTodo?.current?.value ?? '';
+    setTodos((prev) => [...prev, todo]);
+  };
+
   return (
     <>
+      {console.log(todos)}
       <div className='relative'>
         {/* Header Image */}
         <div className='bg-[url(/images/header.png)] h-50 bg-center'>
@@ -18,31 +29,39 @@ export default function TodosPage() {
           </div>
           {/* Todo Input */}
           <div className='card w-81.75 bg-base-100 card-xs shadow-sm mt-10'>
-            <div className='py-3.5 px-5 flex items-center gap-3'>
+            <form
+              onSubmit={handleAddTodo}
+              className='py-3.5 px-5 flex items-center gap-3'
+            >
               <input
                 type='radio'
                 name='radio-3'
                 className='radio radio-neutral'
               />
               <input
+                ref={inputTodo}
                 type='text'
                 className='input border-none focus:ring-0 focus:outline-none'
                 placeholder='Which browser do you use'
                 list='browsers'
               />
-            </div>
+            </form>
           </div>
 
           {/* Todo List */}
           <div className='card w-81.75 bg-base-100 card-xs shadow-sm mt-10'>
-            <div className='p-6 flex items-center gap-6 border-b-2 border-gray-100'>
-              <input
-                type='radio'
-                name='radio-3'
-                className='radio radio-neutral'
-              />
-              <p>Sesi Foto</p>
-            </div>
+            {todos?.map((todo, index) => {
+              return (
+                <div key={index} className='p-6 flex items-center gap-6 border-b-2 border-gray-100'>
+                  <input
+                    type='radio'
+                    name='radio-3'
+                    className='radio radio-neutral'
+                  />
+                  <p>{todo}</p>
+                </div>
+              );
+            })}
 
             {/* Filter Section */}
             <div className='px-6 py-5 flex items-center text-[12px] justify-between text-gray-500'>
@@ -53,7 +72,7 @@ export default function TodosPage() {
           <div className='card w-81.75 bg-base-100 card-xs shadow-sm mt-10'>
             <div className='flex justify-around text-[12px] text-gray-500 py-3.75 px-20'>
               <span>All</span>
-              <span>Comspanleted</span>
+              <span>Completed</span>
               <span>Active</span>
             </div>
           </div>
