@@ -1,22 +1,35 @@
 import { useRef, useState } from 'react';
+import { LuDot } from 'react-icons/lu';
 import { PiMoonBold } from 'react-icons/pi';
 
 interface Todos {
   todo: string; 
   location: string; 
+  date: string; 
 }
 
 export default function TodosPage() {
   const inputTodo = useRef<HTMLInputElement>(null);
   const inputLocation = useRef<HTMLInputElement>(null); 
+  const inputDate =  useRef<HTMLInputElement>(null); 
   const [todos, setTodos] = useState<Todos[]>([]);
 
   const handleAddTodo = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const todo = inputTodo?.current?.value ?? '';
     const location = inputLocation?.current?.value?? ''; 
+    const date = inputDate?.current?.value?? ''; 
 
-    setTodos((prev) => [...prev, {todo, location}])
+    const isExist = todos.some(
+      (item) => item.todo.toLowerCase() === todo.toLowerCase() && item?.date === date
+    );
+
+    if (isExist) {
+      alert('Todo untuk tanggal tersebut telah terbuat!');
+      return;
+    }
+
+    setTodos((prev) => [...prev, {todo, location, date}])
   };
 
   return (
@@ -60,6 +73,13 @@ export default function TodosPage() {
                 placeholder='Type location'
                 list='browsers'
               />
+              <input
+                ref={inputDate}
+                type='date'
+                className='border-0 border-b-2 border-gray-300 focus:border-gray-300 focus:outline-none w-full'
+                placeholder='Type location'
+                list='browsers'
+              />
               <button className='btn bg-purple-900 text-white w-full'>
                 Add Todo
               </button>
@@ -81,7 +101,7 @@ export default function TodosPage() {
                   />
                   <div>
                     <p className='font-bold'>{todo?.todo}</p>
-                    <p>{todo?.location}</p>
+                    <p className='flex items-center text-xs text-gray-500'>{todo?.location} <LuDot />{todo?.date}</p>
                   </div>
                 </div>
               );
