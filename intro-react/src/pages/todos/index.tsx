@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { LuDot } from 'react-icons/lu';
 import { PiMoonBold } from 'react-icons/pi';
+import { toast, ToastContainer } from 'react-toastify';
 
 interface Todos {
   todo: string; 
@@ -11,7 +12,7 @@ interface Todos {
 export default function TodosPage() {
   const inputTodo = useRef<HTMLInputElement>(null);
   const inputLocation = useRef<HTMLInputElement>(null); 
-  const inputDate =  useRef<HTMLInputElement>(null); 
+  const inputDate = useRef<HTMLInputElement>(null); 
   const [todos, setTodos] = useState<Todos[]>([]);
 
   const handleAddTodo = (event: React.FormEvent<HTMLFormElement>) => {
@@ -20,20 +21,24 @@ export default function TodosPage() {
     const location = inputLocation?.current?.value?? ''; 
     const date = inputDate?.current?.value?? ''; 
 
-    const isExist = todos.some(
-      (item) => item.todo.toLowerCase() === todo.toLowerCase() && item?.date === date
-    );
+    let todoExist = false; 
 
-    if (isExist) {
-      alert('Todo untuk tanggal tersebut telah terbuat!');
-      return;
+    todos?.forEach((item) => {
+      if(item?.todo === todo && item?.date === date) todoExist = true
+    }); 
+
+    if(todoExist){
+      toast.error('Todo sudah terbuat'); 
+      return
     }
 
-    setTodos((prev) => [...prev, {todo, location, date}])
+    setTodos((prev) => [...prev, {todo, location, date}]); 
+    toast.success('Todo berhasil dibuat'); 
   };
 
   return (
     <>
+      <ToastContainer />
       {console.log(todos)}
       <div className='relative'>
         {/* Header Image */}
@@ -77,7 +82,6 @@ export default function TodosPage() {
                 ref={inputDate}
                 type='date'
                 className='border-0 border-b-2 border-gray-300 focus:border-gray-300 focus:outline-none w-full'
-                placeholder='Type location'
                 list='browsers'
               />
               <button className='btn bg-purple-900 text-white w-full'>
@@ -101,7 +105,7 @@ export default function TodosPage() {
                   />
                   <div>
                     <p className='font-bold'>{todo?.todo}</p>
-                    <p className='flex items-center text-xs text-gray-500'>{todo?.location} <LuDot />{todo?.date}</p>
+                    <p className='flex items-center text-xs text-gray-500'>{todo?.location} <LuDot />Date Here</p>
                   </div>
                 </div>
               );
